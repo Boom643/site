@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="p-4 bg-light rounded">
+      <h2>Find hospitals & doctors in Solapur</h2>
+      <form action="{{ url_for('hospitals') }}" class="row g-2">
+        <div class="col-md-8"><input name="q" class="form-control" placeholder="Search hospital or area"></div>
+        <div class="col-md-3"><select name="category" class="form-select"><option value="">All Categories</option><option>Multi-Speciality</option><option>Specialty</option><option>Rural/Taluka</option></select></div>
+        <div class="col-md-1"><button class="btn btn-primary">Search</button></div>
+      </form>
+    </div>
+    <h4 class="mt-4">Hospitals</h4>
+    <div class="row">
+      {% for h in hospitals %}
+      <div class="col-md-6">
+        <div class="card mb-3">
+          <img src="{{ h.logo }}" class="card-img-top" alt="hospital image">
+          <div class="card-body">
+            <h5 class="card-title">{{ h.name }}</h5>
+            <p class="card-text">{{ h.address }}</p>
+            <a href="{{ url_for('hospital_detail', hospital_id=h.id) }}" class="btn btn-outline-primary">View</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <h5>Featured Doctors</h5>
+    {% for d in doctors %}
+    <div class="card mb-2">
+      <div class="card-body">
+        <h6>{{ d.user.name if d.user_id else 'Doctor' }}</h6>
+        <p class="mb-0">{{ d.specialization }}</p>
+        <a href="{{ url_for('doctor_detail', doctor_id=d.id) }}" class="btn btn-sm btn-primary mt-2">View</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

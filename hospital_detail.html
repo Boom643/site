@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <img src="{{ hospital.logo }}" class="img-fluid mb-3">
+    <h3>{{ hospital.name }}</h3>
+    <p><strong>Category:</strong> {{ hospital.category }}</p>
+    <p><strong>Address:</strong> {{ hospital.address }}</p>
+    <p><strong>Contact:</strong> {{ hospital.contact }}</p>
+    <p><strong>Departments:</strong> {{ hospital.departments }}</p>
+    <h5 class="mt-4">Doctors</h5>
+    <div class="list-group">
+      {% for doc in doctors %}
+        <a href="{{ url_for('doctor_detail', doctor_id=doc.id) }}" class="list-group-item list-group-item-action">{{ doc.user.name if doc.user_id else 'Doctor' }} — {{ doc.specialization }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Quick Info</h6>
+      <p class="mb-1"><strong>Bookings:</strong> Online</p>
+      <p class="mb-1"><strong>Map:</strong> <a href="#">View on map</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

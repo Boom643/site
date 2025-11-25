@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Book Appointment — {{ doctor.user.name if doctor.user_id else 'Doctor' }}</h3>
+<form method="post">
+  <div class="mb-3"><label>Date</label><input class="form-control" name="date" type="date" required></div>
+  <div class="mb-3"><label>Time</label><input class="form-control" name="time" type="time" required></div>
+  <button class="btn btn-success">Request Appointment</button>
+</form>
+{% endblock %}

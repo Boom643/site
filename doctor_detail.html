@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <div class="row g-0">
+    <div class="col-md-3"><img src="{{ doctor.photo }}" class="img-fluid"></div>
+    <div class="col-md-9">
+      <div class="card-body">
+        <h4>{{ doctor.user.name if doctor.user_id else 'Doctor' }}</h4>
+        <p>{{ doctor.specialization }} | {{ doctor.qualification }}</p>
+        <p>Experience: {{ doctor.experience_years }} years</p>
+        <p>Fee: ₹{{ doctor.fee }}</p>
+        <a class="btn btn-primary" href="{{ url_for('book', doctor_id=doctor.id) }}">Book Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
